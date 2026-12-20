@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelje — demo stranica</title>
+<style>
+  :root{
+    --bg:#f7f5f1; --panel:#eceae4; --ink:#262523; --muted:#76726b;
+    --line:#ddd9d1; --olive:#4e5340; --leather:#6b4a36;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img,video{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  .demobar{background:var(--olive);color:#eef0e8;font-size:11.5px;letter-spacing:.09em;
+           text-align:center;padding:9px 16px;text-transform:uppercase}
+
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;
+         background:rgba(247,245,241,.93);backdrop-filter:blur(10px);z-index:20}
+  .navrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+  .mark{font-family:var(--serif);font-size:21px;letter-spacing:.26em;text-transform:uppercase}
+  nav{display:flex;gap:26px;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase}
+  nav a{text-decoration:none;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  .lang{display:flex;gap:4px;font-size:11.5px;letter-spacing:.09em}
+  .lang button{background:none;border:none;padding:4px 5px;cursor:pointer;color:var(--muted);
+               font:inherit;letter-spacing:.09em}
+  .lang button[aria-pressed="true"]{color:var(--ink);border-bottom:1px solid var(--ink)}
+
+  /* hero */
+  .hero{position:relative;min-height:clamp(420px,76vh,660px);display:flex;align-items:flex-end;
+        background:#2a2a26;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+  .hero .shade{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,20,18,.18) 0%,rgba(20,20,18,0) 38%,rgba(20,20,18,.62) 100%)}
+  .hero .inner{position:relative;padding:0 0 56px;color:#f6f4ef}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,48px);
+     line-height:1.14;margin:0 0 16px;max-width:17ch}
+  .hero p{margin:0 0 26px;max-width:44ch;color:#e6e2da}
+  .btn{display:inline-block;padding:13px 28px;border:1px solid currentColor;text-decoration:none;
+       font-size:12.5px;letter-spacing:.11em;text-transform:uppercase}
+  .hero .btn:hover{background:#f6f4ef;color:#262523;border-color:#f6f4ef}
+  .btn-dark{border-color:var(--ink)}
+  .btn-dark:hover{background:var(--ink);color:var(--bg)}
+
+  section{padding:76px 0}
+  .eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(23px,3vw,31px);margin:0 0 34px;line-height:1.25}
+  .lede{color:var(--muted);max-width:46ch}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{text-decoration:none;display:block}
+  .card .ph{background:var(--panel);aspect-ratio:3/4;overflow:hidden}
+  .card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .card:hover img{transform:scale(1.035)}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:17.5px;margin:13px 0 2px}
+  .card .price{color:var(--muted);font-size:13.5px;margin:0}
+
+  .detail{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  .detail .ph{background:var(--panel)}
+  .specs{list-style:none;padding:0;margin:0 0 26px;border-top:1px solid var(--line)}
+  .specs li{display:flex;justify-content:space-between;gap:18px;padding:11px 0;
+            border-bottom:1px solid var(--line);font-size:14px}
+  .specs span:first-child{color:var(--muted)}
+  .ways{display:flex;gap:8px;margin:0 0 24px;flex-wrap:wrap}
+  .way{border:1px solid var(--line);padding:7px 13px;font-size:11.5px;letter-spacing:.07em;
+       text-transform:uppercase;color:var(--muted)}
+
+  /* video */
+  .film{background:var(--panel)}
+  .film .inner{display:grid;grid-template-columns:1.25fr .75fr;gap:46px;align-items:center}
+  .film video{width:100%;background:#000}
+  .hint{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+
+  /* seasons */
+  .seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+  .season figure{margin:0}
+  .season .ph{aspect-ratio:3/4;background:var(--panel);overflow:hidden;
+               display:flex;align-items:center;justify-content:center}
+  .season .ph img{width:100%;height:100%;object-fit:cover}
+  .season .soon{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#a8a299}
+  .season figcaption{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+                     color:var(--muted);margin-top:10px}
+
+  footer{border-top:1px solid var(--line);padding:46px 0;font-size:14px;color:var(--muted)}
+  .frow{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  footer a{text-decoration:none}
+  footer .mark{color:var(--ink)}
+
+  @media(max-width:880px){
+    nav{display:none}
+    .hero{min-height:66vh}
+    .hero .inner{padding-bottom:40px}
+    .grid{grid-template-columns:1fr 1fr;gap:16px}
+    .detail,.film .inner{grid-template-columns:1fr;gap:28px}
+    section{padding:54px 0}
+    .seasons{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<div class="demobar" data-bs="Demo — naziv, tekstovi i fotografije su privremeni"
+     data-en="Demo — name, copy and imagery are placeholders">
+  Demo — naziv, tekstovi i fotografije su privremeni
+</div>
+
+<header>
+  <div class="wrap navrow">
+    <div class="mark">Atelje</div>
+    <nav>
+      <a href="#kolekcija" data-bs="Kolekcija" data-en="Collection">Kolekcija</a>
+      <a href="#komad" data-bs="Komad" data-en="The piece">Komad</a>
+      <a href="#prica" data-bs="Priča" data-en="Story">Priča</a>
+      <a href="#kontakt" data-bs="Kontakt" data-en="Contact">Kontakt</a>
+    </nav>
+    <div class="lang">
+      <button data-lang="bs" aria-pressed="true">BS</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="img/hero.jpg" alt="">
+  <div class="shade"></div>
+  <div class="wrap inner">
+    <h1 data-bs="Jedna torba, tri načina nošenja."
+        data-en="One bag, three ways to carry it.">Jedna torba, tri načina nošenja.</h1>
+    <p data-bs="Ručno rađena koža iz Sarajeva. Na rame, kao ruksak ili u ruci — isti komad, cijeli dan."
+       data-en="Handmade leather from Sarajevo. Over the shoulder, as a backpack, or in hand — one piece, all day.">
+       Ručno rađena koža iz Sarajeva. Na rame, kao ruksak ili u ruci — isti komad, cijeli dan.</p>
+    <a class="btn" href="#kolekcija" data-bs="Pogledaj kolekciju" data-en="View collection">Pogledaj kolekciju</a>
+  </div>
+</div>
+
+<section id="kolekcija" class="wrap">
+  <p class="eyebrow" data-bs="Kolekcija" data-en="Collection">Kolekcija</p>
+  <h2 data-bs="Komadi koji se rade po narudžbi" data-en="Pieces made to order">Komadi koji se rade po narudžbi</h2>
+  <div class="grid">
+    <a class="card" href="#komad">
+      <div class="ph"><img src="img/tote-angle.jpg" alt=""></div>
+      <h3 data-bs="Shopper — kestenjasta" data-en="Shopper — chestnut">Shopper — kestenjasta</h3>
+      <p class="price">290 KM</p>
+    </a>
+    <a class="card" href="#komad">
+      <div class="ph"><img src="img/tote-front.jpg" alt=""></div>
+      <h3 data-bs="Shopper — klasična" data-en="Shopper — classic">Shopper — klasična</h3>
+      <p class="price">290 KM</p>
+    </a>
+    <a class="card" href="#prica">
+      <div class="ph"><img src="img/p4.jpg" alt=""></div>
+      <h3 data-bs="Jesen — lookbook" data-en="Autumn — lookbook">Jesen — lookbook</h3>
+      <p class="price" data-bs="Pogledaj seriju" data-en="View the series">Pogledaj seriju</p>
+    </a>
+  </div>
+</section>
+
+<section id="komad" class="wrap">
+  <div class="detail">
+    <div class="ph"><img src="img/tote-front.jpg" alt=""></div>
+    <div>
+      <p class="eyebrow" data-bs="Komad" data-en="The piece">Komad</p>
+      <h2 data-bs="Shopper — kestenjasta" data-en="Shopper — chestnut">Shopper — kestenjasta</h2>
+      <div class="ways">
+        <span class="way" data-bs="Na rame" data-en="Shoulder">Na rame</span>
+        <span class="way" data-bs="Kao ruksak" data-en="Backpack">Kao ruksak</span>
+        <span class="way" data-bs="U ruci" data-en="In hand">U ruci</span>
+      </div>
+      <ul class="specs">
+        <li><span data-bs="Materijal" data-en="Material">Materijal</span><span data-bs="Goveđa koža, prirodno štavljena" data-en="Full-grain leather">Goveđa koža, prirodno štavljena</span></li>
+        <li><span data-bs="Dimenzije" data-en="Dimensions">Dimenzije</span><span>38 × 30 × 12 cm</span></li>
+        <li><span data-bs="Postava" data-en="Lining">Postava</span><span data-bs="Pamučno platno" data-en="Cotton canvas">Pamučno platno</span></li>
+        <li><span data-bs="Rok izrade" data-en="Lead time">Rok izrade</span><span data-bs="10–14 dana" data-en="10–14 days">10–14 dana</span></li>
+        <li><span data-bs="Cijena" data-en="Price">Cijena</span><span>290 KM</span></li>
+      </ul>
+      <a class="btn btn-dark" href="#kontakt" data-bs="Upitaj za narudžbu" data-en="Ask about ordering">Upitaj za narudžbu</a>
+    </div>
+  </div>
+</section>
+
+<section class="film">
+  <div class="wrap inner">
+    <div>
+      <video src="video/walk.mp4" poster="img/poster.jpg" controls playsinline preload="metadata"></video>
+    </div>
+    <div>
+      <p class="eyebrow" data-bs="U pokretu" data-en="In motion">U pokretu</p>
+      <h2 data-bs="Šetalište, kasna jesen" data-en="The promenade, late autumn">Šetalište, kasna jesen</h2>
+      <p class="lede" data-bs="Kratki snimci sa istih lokacija prate kolekciju kroz godinu. Bez muzike — samo koraci i lišće."
+         data-en="Short films from the same locations follow the collection through the year. No music — just footsteps and leaves.">
+         Kratki snimci sa istih lokacija prate kolekciju kroz godinu. Bez muzike — samo koraci i lišće.</p>
+      <p class="hint" data-bs="Uključite zvuk za ambijent." data-en="Turn the sound on for ambience.">Uključite zvuk za ambijent.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prica" class="wrap">
+  <p class="eyebrow" data-bs="Priča" data-en="Story">Priča</p>
+  <h2 data-bs="Ista torba, četiri godišnja doba" data-en="One bag, four seasons">Ista torba, četiri godišnja doba</h2>
+  <p class="lede" style="margin-bottom:34px"
+     data-bs="Kolekcija se fotografiše na istim mjestima u Sarajevu kroz cijelu godinu. Torba ostaje ista, mijenja se svjetlo."
+     data-en="The collection is photographed in the same places in Sarajevo through the year. The bag stays the same, the light changes.">
+     Kolekcija se fotografiše na istim mjestima u Sarajevu kroz cijelu godinu. Torba ostaje ista, mijenja se svjetlo.</p>
+  <div class="seasons">
+    <div class="season"><figure>
+      <div class="ph"><span class="soon" data-bs="Uskoro" data-en="Soon">Uskoro</span></div>
+      <figcaption data-bs="Proljeće" data-en="Spring">Proljeće</figcaption></figure></div>
+    <div class="season"><figure>
+      <div class="ph"><span class="soon" data-bs="Uskoro" data-en="Soon">Uskoro</span></div>
+      <figcaption data-bs="Ljeto" data-en="Summer">Ljeto</figcaption></figure></div>
+    <div class="season"><figure>
+      <div class="ph"><img src="img/p2.jpg" alt=""></div>
+      <figcaption data-bs="Jesen" data-en="Autumn">Jesen</figcaption></figure></div>
+    <div class="season"><figure>
+      <div class="ph"><span class="soon" data-bs="Uskoro" data-en="Soon">Uskoro</span></div>
+      <figcaption data-bs="Zima" data-en="Winter">Zima</figcaption></figure></div>
+  </div>
+</section>
+
+<section id="kontakt" class="wrap" style="padding-top:0">
+  <p class="eyebrow" data-bs="Kontakt" data-en="Contact">Kontakt</p>
+  <h2 data-bs="Narudžbe i pitanja" data-en="Orders and questions">Narudžbe i pitanja</h2>
+  <p class="lede" style="margin-bottom:26px"
+     data-bs="Svaki komad se radi po narudžbi. Javite se za boju, dimenzije ili rok izrade."
+     data-en="Every piece is made to order. Get in touch about colour, dimensions or lead time.">
+     Svaki komad se radi po narudžbi. Javite se za boju, dimenzije ili rok izrade.</p>
+  <a class="btn btn-dark" href="#" data-bs="Pošalji poruku" data-en="Send a message">Pošalji poruku</a>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div class="mark">Atelje</div>
+    <div>
+      <p style="margin:0" data-bs="Sarajevo, Bosna i Hercegovina" data-en="Sarajevo, Bosnia and Herzegovina">Sarajevo, Bosna i Hercegovina</p>
+      <p style="margin:0"><a href="#">Instagram</a> · <a href="#">WhatsApp</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var btns = document.querySelectorAll('.lang button');
+  function setLang(lang){
+    document.documentElement.lang = lang === 'en' ? 'en' : 'bs';
+    document.querySelectorAll('[data-bs]').forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if (v) el.textContent = v;
+    });
+    btns.forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+  });
+</script>
+</body>
+</html>

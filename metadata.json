@@ -1,0 +1,6 @@
+{
+  "name": "Atelje — Ručno izrađene kožne torbe",
+  "description": "Demo web prodavnica ručno rađenih kožnih torbi iz Sarajeva sa korpom za kupovinu i interaktivnim sistemom naplate.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
